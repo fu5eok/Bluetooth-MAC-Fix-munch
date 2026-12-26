@@ -1,0 +1,22 @@
+Verification on the test device (2026-12-20)
+=============================================
+
+Device : Poco F4 (munch), bootloader unlocked, Magisk 31.1
+ROM    : Paranoid Android Topaz 3 (Android 13)
+Fix    : Bluetooth MAC Fix for munch (bt_mac_fix)
+
+Commands and output (excerpt; watch hardware address omitted):
+
+$ adb shell 'su -c "getprop persist.vendor.service.bdroid.bdaddr"'
+02:DD:6A:B4:C2:2D
+
+$ adb shell 'su -c "dumpsys bluetooth_manager | grep -iE \"address:|Bonded|Connected|HUAWEI\""'
+  address: 02:DD:6A:B4:C2:2D
+  Address: 02:DD:6A:B4:C2:2D
+  ConnectionState: STATE_CONNECTED
+  Bonded devices:
+    <watch address> [ DUAL ] HUAWEI WATCH FIT 5-E3A
+
+The address is locally administered (second nibble = 2), is generated once
+per device, and stayed the same across reboots. The paired Huawei Watch Fit 5
+reconnected after the fix.

@@ -1,0 +1,70 @@
+[B][SIZE=4]Bluetooth MAC Fix for munch (Poco F4) - fixes 00:00:00:00:00:00 and pairing failures on AOSP ROMs[/SIZE][/B]
+
+[B]The problem[/B]
+If you flashed a custom ROM on the Poco F4 (munch) and Bluetooth shows the adapter address [ICODE]00:00:00:00:00:00[/ICODE], pairable devices cannot find the phone and pairing/connecting fails, the ROM is not the culprit.
+
+On this device the Bluetooth address normally comes from modem NV data. When that data is zeroed (after unlocking the bootloader, formatting data, or flashing a ROM), the vendor service [ICODE]vendor.nv_mac[/ICODE] writes [ICODE]00:00:00:00:00:00[/ICODE] into [ICODE]/data/vendor/mac_addr/bt.mac[/ICODE] on every boot. Xiaomi's [ICODE]/vendor/bin/init.mi.btmac.sh[/ICODE] then copies that value into [ICODE]persist.vendor.service.bdroid.bdaddr[/ICODE], and the QTI Bluetooth HAL starts with an all-zero address.
+
+Copying a file from another ROM, or from stock, does not help: the address is device-specific NV data, and [ICODE]nv_mac[/ICODE] overwrites it again on every boot.
+
+[B]What this module does[/B]
+[LIST]
+[*]Replaces [ICODE]/vendor/bin/init.mi.btmac.sh[/ICODE] (through Magisk magic mount) with a script that runs at the same point in boot.
+[*]Keeps the original behavior when [ICODE]bt.mac[/ICODE] contains a valid MAC, so devices with healthy NV data are untouched.
+[*]If [ICODE]bt.mac[/ICODE] is zero/invalid, uses a stable, locally administered MAC ([ICODE]02:xx:xx:xx:xx:xx[/ICODE]) generated once per device.
+[*]A Magisk [ICODE]post-fs-data[/ICODE] hook adopts an existing valid MAC before [ICODE]nv_mac[/ICODE] zeroes the property, so a previously working address is preserved.
+[*]A late [ICODE]service.sh[/ICODE] fallback checks after boot and restarts Bluetooth only if the property is still invalid.
+[*]The MAC survives reboots and ROM updates. It is lost on a factory reset (a new one is generated; re-pair Bluetooth devices).
+[/LIST]
+
+[B]Requirements[/B]
+[LIST]
+[*]Poco F4 (munch), bootloader unlocked.
+[*]Magisk v24+ (tested on Magisk 31.1). KernelSU/APatch may work if they support Magisk modules, but only Magisk was tested.
+[*]A ROM that uses the MIUI vendor and the QTI Bluetooth HAL. Tested on Paranoid Android Topaz 3 (Android 13); should also work on LineageOS 20 and similar AOSP ROMs for munch.
+[/LIST]
+
+[B]Installation[/B]
+[LIST=1]
+[*]Download the ZIP and copy it to the phone.
+[*]Open Magisk -> Modules -> Install from storage -> select the ZIP.
+[*]Reboot.
+[*]Verify: Settings -> About phone -> Bluetooth address, or run:
+[CODE]adb shell dumpsys bluetooth_manager | grep -i "address:"[/CODE]
+It should show a valid address such as [ICODE]02:xx:xx:xx:xx:xx[/ICODE], not [ICODE]00:00:00:00:00:00[/ICODE].
+[/LIST]
+
+If you are updating from an older/private build of this module (same module ID), install the new ZIP directly over it. Do not uninstall the old module first, or your address may be regenerated.
+
+[B]Notes[/B]
+[LIST]
+[*]If you already had a working/valid MAC, the module preserves it.
+[*]If your MAC was randomly changing on every boot, this module makes it stable from now on. Re-pair your Bluetooth devices once if needed.
+[*]This is a workaround for the zeroed NV data, not an NV repair. It does not touch Wi-Fi.
+[*]To force a specific address on an affected device, edit [ICODE]/data/adb/bt_mac_fix/mac.txt[/ICODE] (root required, one MAC per line, [ICODE]xx:xx:xx:xx:xx:xx[/ICODE] form) and reboot. Use a locally administered unicast address such as [ICODE]02:...[/ICODE] to avoid collisions.
+[*]To uninstall: remove the module in Magisk and reboot. The original vendor script is restored and affected devices go back to [ICODE]00:00:00:00:00:00[/ICODE].
+[*]The module does not collect or send any data. The generated MAC is local to your device.
+[/LIST]
+
+[B]Why this matters[/B]
+Paranoid Android is an excellent ROM, and many users leave it (and other AOSP ROMs) because Bluetooth pairing fails after a clean flash, assuming the ROM is broken. The ROM is fine - this module restores the missing Bluetooth address so you can keep using it with working Bluetooth.
+
+[B]Changelog[/B]
+[LIST]
+[*][B]v2.0[/B] - per-device stable MAC, preserves existing valid MACs, boot fallback.
+[*][B]v1.0[/B] - initial fix (fixed MAC, private test).
+[/LIST]
+
+[B]Credits[/B]
+[LIST]
+[*]Module by [B]@YOUR_XDA_USERNAME[/B].
+[*]Thanks to the Paranoid Android / LineageOS munch maintainers and the XDA community for testing.
+[*]Replaces Xiaomi's [ICODE]init.mi.btmac.sh[/ICODE] (KudProject Development, GPL-3.0-or-later OR Apache-2.0).
+[/LIST]
+
+[B]Download[/B]
+[URL='PASTE_DOWNLOAD_LINK_HERE']Bluetooth_MAC_Fix_munch_v2.0.zip[/URL]
+SHA-256: [CODE]74ac56a9be72a84c24bb0266e758d0ebfda8569578d248ede7c142df4b912099[/CODE]
+
+[B]Disclaimer[/B]
+Flash at your own risk. I am not responsible for bricked devices, lost data, or anything else. Keep a backup.

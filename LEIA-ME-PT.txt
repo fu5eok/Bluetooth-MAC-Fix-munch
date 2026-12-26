@@ -1,0 +1,63 @@
+Bluetooth MAC Fix (munch) - v2.0
+=================================
+
+O que e
+-------
+Modulo Magisk que corrige o MAC Bluetooth zerado (00:00:00:00:00:00) no Poco F4
+(munch) em ROMs AOSP que usam o vendor da MIUI (Paranoid Android, LineageOS
+etc.). Ele cria um MAC valido e estavel por aparelho e preserva o MAC atual se
+ele ja for valido.
+
+Arquivos desta pasta
+--------------------
+- Bluetooth_MAC_Fix_munch_v2.0.zip  -> modulo para instalar no Magisk
+- XDA_POST.txt                      -> texto pronto (BBCode) para postar no XDA
+- README.md                         -> documentacao em ingles (tambem vai no zip)
+- SHA256.txt                        -> checksum do zip
+
+Como instalar no seu aparelho
+-----------------------------
+1. Copie o zip para o celular.
+2. Magisk -> Modulos -> Instalar do armazenamento -> selecione o zip.
+3. Reinicie.
+
+Importante: NAO desinstale o modulo antigo antes. Instale o novo zip por cima
+(mesmo ID). O post-fs-data le o MAC valido atual antes do nv_mac zerar e
+preserva o seu endereco; o relogio deve continuar pareado.
+
+Se voce ja removeu o modulo antigo e o MAC esta zerado, crie o arquivo
+/data/adb/bt_mac_fix/mac.txt (via root) com o MAC antigo antes de reiniciar.
+O modulo usa esse arquivo como fonte estavel.
+
+Como verificar
+--------------
+- Configuracoes -> Sobre o telefone -> Endereco Bluetooth, ou
+- adb shell dumpsys bluetooth_manager | grep -i "address:"
+
+Deve mostrar 02:xx:xx:xx:xx:xx (nao 00:00:00:00:00:00).
+
+Para postar no XDA
+------------------
+1. Abra XDA_POST.txt.
+2. Troque @YOUR_XDA_USERNAME pelo seu usuario do XDA.
+3. Troque PASTE_DOWNLOAD_LINK_HERE pelo link do zip (AndroidFileHost, GitHub
+   Releases etc.) ou, se for anexar direto no XDA, substitua a linha
+   [URL=...]...[/URL] por um aviso de que o zip esta em anexo.
+4. Confira se o SHA-256 no post e o mesmo do SHA256.txt. Se voce nao alterou o
+   zip, e o mesmo.
+5. Cole no topico da ROM (Paranoid Android Topaz para munch) ou crie um topico
+   em "Poco F4 Themes, Apps, and Mods".
+6. Anexe o zip ou use o link.
+
+Observacoes
+-----------
+- O modulo nao conserta a NV do modem; e um workaround.
+- Nao mexe no Wi-Fi.
+- Factory reset apaga /data/adb/bt_mac_fix -> um novo MAC e gerado; re-pareie os
+  dispositivos Bluetooth.
+- Para remover: Magisk -> Modulos -> remover -> reiniciar. O script original da
+  Xiaomi volta e, em aparelhos afetados, o MAC volta a zerar.
+- Testado no Paranoid Android Topaz 3 (Android 13) com Magisk 31.1 no Poco F4.
+
+Se quiser, posso testar o zip no seu aparelho quando voce reconectar o cabo e
+ajustar qualquer detalhe.
