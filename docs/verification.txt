@@ -20,3 +20,22 @@ $ adb shell 'su -c "dumpsys bluetooth_manager | grep -iE \"address:|Bonded|Conne
 The address is locally administered (second nibble = 2), is generated once
 per device, and stayed the same across reboots. The paired Huawei Watch Fit 5
 reconnected after the fix.
+
+v2.0 update check (2026-12-25)
+------------------------------
+Installed Bluetooth_MAC_Fix_munch_v2.0.zip over v1.0 (same module ID) and
+rebooted. After boot:
+
+$ adb shell 'su -c "getprop persist.vendor.service.bdroid.bdaddr"'
+02:DD:6A:B4:C2:2D
+
+$ adb shell 'su -c "dumpsys bluetooth_manager | grep -iE \"state:|address:|ConnectionState|Bonded|HUAWEI\""'
+  state: ON
+  address: 02:DD:6A:B4:C2:2D
+  Address: 02:DD:6A:B4:C2:2D
+  ConnectionState: STATE_CONNECTED
+  Bonded devices:
+    <watch address> [ DUAL ] HUAWEI WATCH FIT 5-E3A
+
+The MAC stayed the same across the v1.0 -> v2.0 update and reboot, and the
+paired watch reconnected.

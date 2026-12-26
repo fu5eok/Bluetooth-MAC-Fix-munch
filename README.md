@@ -105,9 +105,11 @@ adb shell getprop persist.vendor.service.bdroid.bdaddr
 
 * **v1.0** (fixed MAC) was installed and verified on the device above,
   including several reboots and pairing/connecting a Huawei Watch Fit 5.
-* **v2.0** is the first public release. It keeps the same boot flow and
-  replaces the fixed MAC with per-device generation and MAC preservation. The
-  new logic is covered by an automated test suite (23 checks); if you hit any
+* **v2.0** was installed over v1.0 (same module ID) on the same device and
+  verified after a reboot: the Bluetooth address was preserved
+  (`02:DD:6A:B4:C2:2D`), Bluetooth turned on with that address, and the paired
+  Huawei Watch Fit 5 reconnected (`STATE_CONNECTED`). The new per-device MAC
+  logic is also covered by an automated test suite (23 checks); if you hit any
   issue on your device, please open an issue with your ROM, Magisk version and
   the troubleshooting output below.
 

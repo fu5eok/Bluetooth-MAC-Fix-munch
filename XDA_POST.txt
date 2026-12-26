@@ -1,4 +1,4 @@
-[B][SIZE=4]Bluetooth MAC Fix for munch (Poco F4) - fixes 00:00:00:00:00:00 and pairing failures on AOSP ROMs[/SIZE][/B]
+[B][SIZE=4]Bluetooth MAC Fix for munch (Poco F4) - for Paranoid Android Topaz (and other AOSP ROMs): fixes 00:00:00:00:00:00 and pairing failures[/SIZE][/B]
 
 [CENTER][IMG]https://raw.githubusercontent.com/fu5eok/Bluetooth-MAC-Fix-munch/main/docs/bluetooth-working.png[/IMG][/CENTER]
 
@@ -27,7 +27,7 @@ Copying a file from another ROM, or from stock, does not help: the address is de
 [/LIST]
 
 [B]Status[/B]
-v1.0 (same boot flow, fixed MAC) was tested on a Poco F4 running Paranoid Android Topaz 3 (Android 13) with Magisk 31.1, including reboots and pairing a Huawei Watch Fit 5. v2.0 is the first public release and adds per-device MAC generation and MAC preservation; its logic passed an automated test suite (23 checks). If you hit any issue, reply in this thread or open an issue on GitHub.
+Tested on a Poco F4 running Paranoid Android Topaz 3 (Android 13) with Magisk 31.1, including reboots and pairing a Huawei Watch Fit 5. v2.0 was installed over v1.0 on the same device; after rebooting, the Bluetooth address was preserved, Bluetooth turned on, and the paired Huawei Watch Fit 5 reconnected (STATE_CONNECTED). The new per-device MAC logic is also covered by an automated test suite (23 checks). If you hit any issue, reply in this thread or open an issue on GitHub.
 
 [B]Installation[/B]
 [LIST=1]
@@ -62,7 +62,7 @@ Paranoid Android is an excellent ROM, and many users leave it (and other AOSP RO
 
 [B]Credits[/B]
 [LIST]
-[*]Module by [B]Eduardo[/B].
+[*]Module by [B]Eduardo (@fusion88)[/B].
 [*]Thanks to the Paranoid Android / LineageOS munch maintainers and the XDA community for testing.
 [*]Replaces Xiaomi's [ICODE]init.mi.btmac.sh[/ICODE] (KudProject Development, GPL-3.0-or-later OR Apache-2.0).
 [/LIST]
