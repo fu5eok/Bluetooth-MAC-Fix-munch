@@ -11,9 +11,22 @@ ele ja for valido.
 Arquivos desta pasta
 --------------------
 - Bluetooth_MAC_Fix_munch_v2.0.zip  -> modulo para instalar no Magisk
+- docs/bluetooth-working.png        -> imagem de verificacao (Bluetooth ativo,
+                                        relogio conectado e MAC valido)
+- docs/verification.txt             -> saida real dos comandos de verificacao
+- README.md                         -> documentacao em ingles (no GitHub)
 - XDA_POST.txt                      -> texto pronto (BBCode) para postar no XDA
-- README.md                         -> documentacao em ingles (tambem vai no zip)
 - SHA256.txt                        -> checksum do zip
+- LICENSE                           -> GPL-3.0
+
+GitHub
+------
+https://github.com/fu5eok/Bluetooth-MAC-Fix-munch
+Release v2.0:
+https://github.com/fu5eok/Bluetooth-MAC-Fix-munch/releases/tag/v2.0
+Download direto:
+https://github.com/fu5eok/Bluetooth-MAC-Fix-munch/releases/download/v2.0/Bluetooth_MAC_Fix_munch_v2.0.zip
+SHA-256: 74ac56a9be72a84c24bb0266e758d0ebfda8569578d248ede7c142df4b912099
 
 Como instalar no seu aparelho
 -----------------------------
@@ -38,16 +51,15 @@ Deve mostrar 02:xx:xx:xx:xx:xx (nao 00:00:00:00:00:00).
 
 Para postar no XDA
 ------------------
-1. Abra XDA_POST.txt.
-2. Troque @YOUR_XDA_USERNAME pelo seu usuario do XDA.
-3. Troque PASTE_DOWNLOAD_LINK_HERE pelo link do zip (AndroidFileHost, GitHub
-   Releases etc.) ou, se for anexar direto no XDA, substitua a linha
-   [URL=...]...[/URL] por um aviso de que o zip esta em anexo.
-4. Confira se o SHA-256 no post e o mesmo do SHA256.txt. Se voce nao alterou o
-   zip, e o mesmo.
-5. Cole no topico da ROM (Paranoid Android Topaz para munch) ou crie um topico
-   em "Poco F4 Themes, Apps, and Mods".
-6. Anexe o zip ou use o link.
+1. Abra XDA_POST.txt (o link do GitHub Releases e a imagem ja estao no BBCode;
+   o SHA-256 confere com o zip).
+2. Se quiser marcar seu usuario, edite a linha de creditos ("Module by Eduardo")
+   e coloque seu @ do XDA.
+3. Cole como resposta no topico da ROM Paranoid Android Topaz 3 para munch:
+   https://xdaforums.com/t/paranoid-android-topaz-3-poco-f4-redmi-k40s-munch.4580229/
+   (ou crie um topico em "Poco F4 Themes, Apps, and Mods").
+4. Se o XDA nao carregar a imagem remota, anexe docs/bluetooth-working.png e o
+   zip no proprio post.
 
 Observacoes
 -----------
@@ -57,7 +69,7 @@ Observacoes
   dispositivos Bluetooth.
 - Para remover: Magisk -> Modulos -> remover -> reiniciar. O script original da
   Xiaomi volta e, em aparelhos afetados, o MAC volta a zerar.
-- Testado no Paranoid Android Topaz 3 (Android 13) com Magisk 31.1 no Poco F4.
-
-Se quiser, posso testar o zip no seu aparelho quando voce reconectar o cabo e
-ajustar qualquer detalhe.
+- v1.0 (MAC fixo) foi testado no aparelho (Paranoid Android Topaz 3 / Android 13,
+  Magisk 31.1) com varios reboots e o Huawei Watch Fit 5 conectado. A v2.0 e a
+  primeira versao publica (MAC por aparelho) e passou por testes automatizados
+  da logica; veja o README para detalhes.
